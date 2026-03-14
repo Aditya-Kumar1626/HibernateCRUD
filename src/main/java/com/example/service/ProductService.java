@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.entity.Product;
 import com.example.repository.ProductRepository;
+import org.springframework.data.domain.PageRequest;
 
 @Service
 
@@ -34,4 +35,49 @@ public class ProductService {
     public void deleteProduct(int id){
         repo.deleteById(id);
     }
+    public List<Product> priceAsc(){
+    	return repo.sortPriceAsc();
+    	}
+
+    	public List<Product> priceDesc(){
+    	return repo.sortPriceDesc();
+    	}
+
+    	public List<Product> quantityDesc(){
+    	return repo.sortQuantity();
+    	}
+
+    	public long totalProducts(){
+    	return repo.countProducts();
+    	}
+
+    	public long availableProducts(){
+    	return repo.countAvailable();
+    	}
+
+    	public double minPrice(){
+    	return repo.minPrice();
+    	}
+
+    	public double maxPrice(){
+    	return repo.maxPrice();
+    	}
+
+    	public List<Product> priceRange(double min,double max){
+    	return repo.priceRange(min,max);
+    	}
+
+    	public List<Product> namePattern(String pattern){
+    	return repo.nameLike(pattern);
+    	}
+    	public List<Product> first3(){
+    		return repo.firstThree(PageRequest.of(0,3));
+    		}
+
+    		public List<Product> next3(){
+    		return repo.firstThree(PageRequest.of(1,3));
+    		}
+    		public List<Object[]> groupDesc(){
+    			return repo.groupByDescription();
+    			}
 }
